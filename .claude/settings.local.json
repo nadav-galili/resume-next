@@ -36,7 +36,14 @@
       "mcp__playwright__browser_close",
       "mcp__playwright__browser_resize",
       "mcp__playwright__browser_snapshot",
-      "Bash(ffprobe:*)"
+      "Bash(ffprobe:*)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -)",
+      "Bash(rm /tmp/play.html)",
+      "Bash(/usr/bin/grep -c \"Mibo\" data/resume.json)",
+      "Bash(/usr/bin/grep -o \"Mibo: Chores Tracker\\\\|Drivers Task Manager\\\\|Shipped Products\")",
+      "Read(//Users/nadavgalili/personal_projects/resume/data/**)",
+      "Bash(/usr/bin/grep -c Mibo /Users/nadavgalili/personal_projects/resume/data/resume.json)"
     ]
   },
   "enabledMcpjsonServers": [
