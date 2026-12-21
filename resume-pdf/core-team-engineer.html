@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nadav Galili — Full-Stack Engineer (Backend &amp; AI-native)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0b0d12;
+    --body: #2b2f38;
+    --muted: #6b7080;
+    --rule: #e6e8ee;
+    --tint: #f5f7fb;
+    --blue: #007aff;
+    --violet: #5856d6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: Inter, -apple-system, system-ui, sans-serif;
+    color: var(--body);
+    font-size: 9.2pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 13mm 15mm 11mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+  }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* Header */
+  header { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; padding-bottom: 5mm; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2mm; }
+  h1 { font-size: 27pt; line-height: 1; letter-spacing: -.035em; color: var(--ink); font-weight: 800; }
+  .role { margin-top: 2.2mm; font-size: 11.5pt; color: var(--ink); font-weight: 500; letter-spacing: -.01em; }
+  .role b { background: linear-gradient(90deg, var(--blue), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+  .contact { text-align: right; font-size: 8.4pt; line-height: 1.7; color: var(--body); }
+  .contact a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .contact span { color: var(--muted); }
+
+  .summary { margin-top: 4.5mm; font-size: 9.9pt; line-height: 1.55; color: var(--body); max-width: 172mm; }
+  .summary strong { color: var(--ink); font-weight: 600; }
+
+  /* Stats */
+  .stats { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .stat { padding: 3.2mm 4mm; border-right: 1px solid var(--rule); background: var(--tint); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-size: 16pt; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1.05; }
+  .stat .l { font-size: 7.4pt; color: var(--muted); margin-top: 1mm; line-height: 1.3; }
+
+  /* Sections */
+  h2 { display: flex; align-items: center; gap: 3mm; font-family: "JetBrains Mono", monospace; font-size: 7.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 600; margin: 5.5mm 0 3mm; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .job-title { font-size: 11pt; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .job-title span { color: var(--muted); font-weight: 500; }
+  .dates { font-family: "JetBrains Mono", monospace; font-size: 7.8pt; color: var(--muted); }
+  .job-sub { font-size: 8.6pt; color: var(--muted); margin: .6mm 0 2.4mm; }
+
+  ul.bullets { list-style: none; }
+  ul.bullets li { position: relative; padding-left: 4.2mm; margin-bottom: 1.6mm; }
+  ul.bullets li::before { content: ""; position: absolute; left: 0; top: 2.05mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--violet)); }
+  ul.bullets b { color: var(--ink); font-weight: 600; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 1.4mm; margin-top: 2.4mm; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 7pt; color: var(--body); background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: .5mm 1.8mm; }
+
+  /* Projects */
+  .project { display: grid; grid-template-columns: 11mm 1fr; gap: 3.5mm; padding: 3.6mm 0; border-top: 1px solid var(--rule); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project img, .project .glyph { width: 11mm; height: 11mm; border-radius: 2.6mm; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .project .glyph { display: grid; place-items: center; background: linear-gradient(135deg, #eb0a1e, #9b0010); color: #fff; font-weight: 800; font-size: 10pt; }
+  .p-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .p-name { font-size: 10.6pt; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .p-name span { font-weight: 500; color: var(--muted); font-size: 9pt; }
+  .p-meta { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--muted); white-space: nowrap; }
+  .p-meta .live { color: #1a9e55; font-weight: 600; }
+  .p-pitch { font-size: 8.9pt; color: var(--body); margin: .8mm 0 1.8mm; }
+
+  /* Architecture callout */
+  .arch { margin: 2mm 0 2.2mm; border: 1px solid var(--rule); border-radius: 8px; background: var(--tint); padding: 2.6mm 3.2mm; }
+  .arch-title { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.8mm; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2mm; font-family: "JetBrains Mono", monospace; font-size: 7.2pt; }
+  .node { background: #fff; border: 1px solid #d5d9e3; border-radius: 5px; padding: .8mm 2mm; color: var(--ink); font-weight: 600; }
+  .node.accent { border-color: var(--blue); color: var(--blue); }
+  .arrow { color: var(--muted); }
+
+  /* Page 2 grid */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .skill-group { margin-bottom: 3.6mm; }
+  .skill-group h3 { font-size: 8.8pt; font-weight: 700; color: var(--ink); margin-bottom: 1.2mm; }
+  .skill-group p { font-size: 8.6pt; color: var(--body); line-height: 1.55; }
+
+  .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-top: 1mm; }
+  .step { border: 1px solid var(--rule); border-radius: 8px; padding: 2.6mm; }
+  .step .n { font-family: "JetBrains Mono", monospace; font-size: 7pt; color: var(--blue); font-weight: 600; }
+  .step .t { font-weight: 700; color: var(--ink); font-size: 9pt; margin: .5mm 0 .6mm; }
+  .step .d { font-size: 7.8pt; color: var(--muted); line-height: 1.4; }
+
+  footer { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 7pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 2mm; }
+  footer a { color: var(--muted); text-decoration: none; }
+</style>
+<style>
+  .also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+  .also-card { border: 1px solid var(--rule); border-radius: 8px; padding: 2.6mm; display: grid; grid-template-columns: 8mm 1fr; gap: 2.4mm; align-items: start; }
+  .also-card img { width: 8mm; height: 8mm; border-radius: 2mm; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+  .also-card .t { font-weight: 700; color: var(--ink); font-size: 8.6pt; line-height: 1.25; }
+  .also-card .m { font-family: "JetBrains Mono", monospace; font-size: 6.6pt; color: var(--muted); margin: .4mm 0 .8mm; }
+  .also-card .d { font-size: 7.7pt; line-height: 1.4; color: var(--body); }
+  .p-sub { font-family: "JetBrains Mono", monospace; font-size: 7pt; color: var(--muted); margin-top: .3mm; }
+  .project { padding: 3mm 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Core Team Engineer · Application</div>
+      <h1>Nadav Galili</h1>
+      <div class="role">Full-Stack Engineer · <b>Backend &amp; AI-native</b></div>
+    </div>
+    <div class="contact">
+      <a href="mailto:nadavg1000@gmail.com">nadavg1000@gmail.com</a><br>
+      <a href="https://resume-next-iota.vercel.app">resume-next-iota.vercel.app</a><br>
+      <a href="https://www.linkedin.com/in/nadav-galili/">linkedin.com/in/nadav-galili</a> <span>·</span> <a href="https://github.com/nadav-galili">github.com/nadav-galili</a><br>
+      <span>Hod Hasharon, Israel</span>
+    </div>
+  </header>
+
+  <p class="summary">
+    I build backend-heavy systems for real businesses and run them in production on my own. A training platform I built serves <strong>about 2,700 employees in 62 supermarket stores</strong>, fed every morning by an automated payroll pipeline. A dispatch system I built has run <strong>a Toyota dealership's drivers since 2025</strong>, offline-first. Both came with real incidents that I found, fixed and guarded against. Behind it: <strong>6+ years of TypeScript and Node.js</strong> at Mobile-Brain and an <strong>AI-native workflow</strong> with the hard rules enforced in code.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">2,700</div><div class="l">Employees on a platform I built and run</div></div>
+    <div class="stat"><div class="v">3,500+</div><div class="l">Automated tests across the two systems</div></div>
+    <div class="stat"><div class="v">1,800+</div><div class="l">Commits, solo, to two production systems</div></div>
+    <div class="stat"><div class="v">6+ yrs</div><div class="l">Production TypeScript, Node.js &amp; SQL</div></div>
+  </div>
+
+  <h2>Production systems · built and run solo</h2>
+
+  <div class="project">
+    <img src="assets/retailskillz.webp" alt="">
+    <div>
+      <div class="p-head">
+        <div class="p-name">RetailSkillz <span>· training platform for a supermarket chain</span></div>
+        <div class="p-meta"><span class="live">● PRODUCTION</span> · SINCE 2025</div>
+      </div>
+      <div class="p-pitch">Employees watch a training video and pass a 5-question check. Store, division and HR managers each get their own dashboard. ~2,700 employees · 62 stores · 63 API routes · 87 migrations · 3,100+ tests.</div>
+      <div class="arch">
+        <div class="arch-title">Daily HR ingestion · 08:00</div>
+        <div class="flow">
+          <span class="node">Payroll SFTP</span><span class="arrow">→</span>
+          <span class="node">systemd timer</span><span class="arrow">→</span>
+          <span class="node">Windows-1255 → UTF-8</span><span class="arrow">→</span>
+          <span class="node">Header check</span><span class="arrow">→</span>
+          <span class="node accent">Idempotent upsert</span><span class="arrow">→</span>
+          <span class="node">Postgres</span><span class="arrow">→</span>
+          <span class="node">Run ledger + 11:00 watchdog</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>Designed the HR sync pipeline:</b> the job writes only HR-owned columns, deactivates and reactivates softly, blocks mass deactivation, and records every run. A second timer alerts when the data goes stale.</li>
+        <li><b>Found a silent data-loss bug at real volume:</b> PostgREST's 1,000-row default cap hid most employees from the deactivation check. I fixed it with paginated reads.</li>
+        <li><b>Security and operations:</b> row-level security on every table fails closed, and one route guard authorizes all 63 API routes. Employee IDs are stored only as peppered hashes. Sentry, consent-gated PostHog, a runbook, a scripted release gate and 27 ADRs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="project">
+    <img src="assets/toyota.webp" alt="">
+    <div>
+      <div class="p-head">
+        <div class="p-name">Toyota S.O.S <span>· driver dispatch for a Toyota dealership</span></div>
+        <div class="p-meta"><span class="live">● PRODUCTION</span> · SINCE NOV 2025</div>
+      </div>
+      <div class="p-pitch">Managers plan rides on a live Kanban board and calendar. Drivers work from a PWA that keeps running without signal. 14 tables · 34 API routes · 446 tests · 571 commits.</div>
+      <div class="arch">
+        <div class="arch-title">Offline-first sync</div>
+        <div class="flow">
+          <span class="node">Driver PWA</span><span class="arrow">→</span>
+          <span class="node">IndexedDB queue</span><span class="arrow">→</span>
+          <span class="node">Background Sync</span><span class="arrow">→</span>
+          <span class="node">Checked RPCs</span><span class="arrow">→</span>
+          <span class="node accent">Postgres + RLS</span><span class="arrow">→</span>
+          <span class="node">Realtime</span><span class="arrow">→</span>
+          <span class="node">Manager board</span>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li><b>Offline-first by design:</b> forms, photos and signatures queue on the device. They retry with exponential backoff and jitter, and the server wins conflicts. Service-worker caches are keyed by version, so every deploy reaches drivers.</li>
+        <li><b>Handled two production incidents end to end:</b> closed a row-level security gap, moved driver login server-side and added a regression test with the public key. Replaced cascading deletes with audited deactivation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>Nadav Galili · Full-Stack Engineer</span>
+    <span>1 / 2</span>
+  </footer>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <h2 style="margin-top:2mm">Experience</h2>
+  <div class="job-head">
+    <div class="job-title">Full-Stack Developer <span>· Mobile-Brain</span></div>
+    <div class="dates">2020 — PRESENT</div>
+  </div>
+  <div class="job-sub">Ramat Gan · Affiliate-marketing products, mobile apps and the backends behind them</div>
+  <ul class="bullets">
+    <li><b>Built and run Node.js and MySQL APIs</b> for affiliate-marketing products that serve hundreds of thousands of users, with a focus on performance and reliability.</li>
+    <li><b>Led the move from a legacy PHP backend to TypeScript</b> on Node.js and Express, and set the type-safe patterns the team builds on.</li>
+    <li><b>Built an AI-driven app release platform:</b> a dashboard form starts a GitHub Actions job that runs Claude Code headless, then an EAS cloud build, and reports status to a Postgres-backed API. Invariant checks in code catch the steps an LLM skips.</li>
+    <li><b>Own the build and release pipelines:</b> Jenkins CI/CD with automated tests, and EAS Build and Update for a fleet of React Native apps, with over-the-air updates.</li>
+  </ul>
+  <div class="tags">
+    <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">React Native</span>
+  </div>
+
+  <h2>Also shipped · consumer apps on the App Store</h2>
+  <div class="also">
+    <div class="also-card">
+      <img src="assets/inside-joke.webp" alt="">
+      <div>
+        <div class="t">Inside Joke</div>
+        <div class="m">iOS · NOV 2026</div>
+        <div class="d">AI videos from group chats. A Hono API and separate workers share a Postgres job queue (<span class="mono">SKIP LOCKED</span>) and retry with backoff.</div>
+      </div>
+    </div>
+    <div class="also-card">
+      <img src="assets/poker-ai.webp" alt="">
+      <div>
+        <div class="t">Poker AI: HomeStack</div>
+        <div class="m">iOS · ANDROID · 5.0 ★</div>
+        <div class="d">Neon Postgres and Drizzle, one auth layer for native and web, zod-validated LLM output, and 1,390+ tests.</div>
+      </div>
+    </div>
+    <div class="also-card">
+      <img src="assets/mibo.webp" alt="">
+      <div>
+        <div class="t">Mibo: Chores Tracker</div>
+        <div class="m">iPhone · iPad · NOV 2026</div>
+        <div class="d">A Turborepo monorepo with a Hono API on Railway, offline-first sync, Clerk and RevenueCat.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>How I build with AI</h2>
+  <div class="workflow">
+    <div class="step"><div class="n">01</div><div class="t">Spec</div><div class="d">A requirements interview and a written spec before any code.</div></div>
+    <div class="step"><div class="n">02</div><div class="t">Tickets</div><div class="d">The spec becomes a dependency graph of small issues.</div></div>
+    <div class="step"><div class="n">03</div><div class="t">Build</div><div class="d">Claude Code agents implement tickets in parallel git worktrees.</div></div>
+    <div class="step"><div class="n">04</div><div class="t">Review</div><div class="d">Review agents, my own pass, and test gates on every change.</div></div>
+  </div>
+  <ul class="bullets" style="margin-top:3mm">
+    <li><b>Guardrails in code, not in prompts:</b> hooks that block migration drift and writes to production, typed contracts around every model call, and invariant checks after agent steps.</li>
+    <li><b>Context agents can read:</b> 27 ADRs, glossaries, runbooks and CLAUDE.md files, plus custom skills, subagents and MCP servers.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <div class="two-col">
+    <div>
+      <div class="skill-group"><h3>Backend &amp; data</h3><p>Node.js, TypeScript, Next.js API routes, Hono, Express, PostgreSQL, row-level security, Supabase, Drizzle, MySQL, data ingestion (SFTP, CSV), job queues, Realtime</p></div>
+      <div class="skill-group"><h3>Cloud &amp; operations</h3><p>Vercel, Railway, AWS, DigitalOcean (systemd), Cloudflare R2, GitHub Actions, Jenkins, Sentry, PostHog, Mixpanel, backups and runbooks</p></div>
+    </div>
+    <div>
+      <div class="skill-group"><h3>AI engineering</h3><p>Claude Code (headless and interactive), Anthropic SDK, OpenAI API, Vercel AI SDK, structured output with zod, MCP servers</p></div>
+      <div class="skill-group"><h3>Front end &amp; testing</h3><p>React 19, Next.js, PWAs (Service Worker, IndexedDB, Web Push), React Native, Expo, Tailwind, Jest, Vitest, Playwright</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Nadav Galili · Full-Stack Engineer</span>
+    <span><a href="https://resume-next-iota.vercel.app">resume-next-iota.vercel.app</a> · 2 / 2</span>
+  </footer>
+</section>
+
+</body>
+</html>

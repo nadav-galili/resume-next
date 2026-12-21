@@ -2,7 +2,7 @@
   "personal": {
     "name": "Nadav Galili",
     "title": "React Native & Full-Stack Developer",
-    "bio": "I build and ship mobile products end to end. 6+ years of production React Native / Expo and Node.js at Mobile-Brain, plus two indie apps live on the App Store — designed, built and released solo with an AI-native workflow.",
+    "bio": "I build and ship mobile products end to end. 6+ years of production React Native / Expo and Node.js at Mobile-Brain, plus three indie apps live on the App Store — designed, built and released solo with an AI-native workflow.",
     "email": "nadavg1000@gmail.com",
     "location": "Hod Hasharon, Israel",
     "highlights": [
@@ -11,7 +11,7 @@
         "label": "Production React Native & Node.js"
       },
       {
-        "value": "2",
+        "value": "3",
         "label": "Indie apps live on the App Store"
       },
       {
@@ -30,7 +30,7 @@
       "role": "Full-Stack Developer",
       "duration": "2020 — Present",
       "startDate": "2020-01-01",
-      "description": "Building and maintaining React Native / Expo mobile apps and the TypeScript backends behind them. Built scalable Node.js and MySQL APIs for affiliate marketing serving hundreds of thousands of users, with a focus on performance and reliability.",
+      "description": "Building React Native / Expo apps and the TypeScript backends and internal platforms behind them. Built scalable Node.js and MySQL APIs for affiliate marketing serving hundreds of thousands of users, with a focus on performance and reliability.",
       "achievements": [
         {
           "title": "Architected React Native / Expo deployment pipeline",
@@ -41,6 +41,11 @@
           "title": "Led TypeScript Migration",
           "description": "Spearheaded migration of a legacy PHP codebase to TypeScript on Node.js and Express, establishing type-safe patterns and reducing runtime errors by 60%",
           "metrics": "60% reduction in runtime errors"
+        },
+        {
+          "title": "Built an AI-driven app release platform",
+          "description": "Self-service dashboard that turns a form submission into a new app build: a GitHub Actions runner clones the repo, runs Claude Code headless, starts an EAS cloud build and reports job status back to a Postgres-backed API. Code-level invariant checks catch the steps an LLM skips.",
+          "metrics": "Form to store-ready build, no manual steps"
         },
         {
           "title": "Optimized Application Performance",
@@ -66,12 +71,328 @@
         "MySQL",
         "PostgreSQL",
         "MongoDB",
-        "AWS"
+        "AWS",
+        "GitHub Actions",
+        "Jenkins",
+        "Sentry",
+        "Drizzle ORM",
+        "Neon Postgres"
       ],
       "location": "Ramat Gan, Israel"
     }
   ],
   "indieProjects": [
+    {
+      "name": "RetailSkillz",
+      "tagline": "Video training for a supermarket chain's frontline staff",
+      "description": "A Hebrew right-to-left training platform used in production by an Israeli supermarket chain with about 2,700 employees in 62 stores. Employees watch a short video and pass a 5-question check. Store, division and HR managers track completion on their own dashboards, and a daily HR feed keeps the roster in sync with payroll. Built and run solo.",
+      "platforms": [
+        "Web"
+      ],
+      "icon": "/images/retailskillz/icon.webp",
+      "screenshots": [
+        {
+          "src": "/images/retailskillz/login-empty.webp",
+          "title": "Employee login"
+        },
+        {
+          "src": "/images/retailskillz/dashboard.webp",
+          "title": "My trainings"
+        },
+        {
+          "src": "/images/retailskillz/category-page.webp",
+          "title": "Department track"
+        },
+        {
+          "src": "/images/retailskillz/quiz.webp",
+          "title": "5-question check"
+        },
+        {
+          "src": "/images/retailskillz/result-passed.webp",
+          "title": "Result"
+        },
+        {
+          "src": "/images/retailskillz/documents-library.webp",
+          "title": "Documents"
+        }
+      ],
+      "store": [
+        {
+          "label": "Employees",
+          "value": "2,700",
+          "sub": "62 stores"
+        },
+        {
+          "label": "Tests",
+          "value": "3,100+",
+          "sub": "Unit + e2e"
+        },
+        {
+          "label": "Commits",
+          "value": "1,278",
+          "sub": "Since Apr 2025"
+        },
+        {
+          "label": "Decisions",
+          "value": "27",
+          "sub": "ADRs"
+        }
+      ],
+      "features": [
+        {
+          "icon": "refresh-cw",
+          "title": "Daily HR sync",
+          "description": "Every morning the payroll feed for about 2,700 employees is reconciled into the roster, with guards against mass deactivation and a watchdog that alerts when the data goes stale."
+        },
+        {
+          "icon": "graduation-cap",
+          "title": "Watch, then prove it",
+          "description": "A video streamed from Cloudflare R2, then a 5-question check with an 80% pass mark. A failed attempt means watching the video again."
+        },
+        {
+          "icon": "bar-chart-2",
+          "title": "Role-scoped dashboards",
+          "description": "Store, division, HR and admin views of pass rates and progress, with Excel, CSV and PDF exports, all behind one API route guard."
+        },
+        {
+          "icon": "layout",
+          "title": "Privacy-first login",
+          "description": "Employees sign in with their ID number, validated by check digit and stored only as a peppered hash. Analytics run only after consent."
+        }
+      ],
+      "techStack": [
+        {
+          "name": "Next.js 15",
+          "category": "frontend"
+        },
+        {
+          "name": "TypeScript",
+          "category": "frontend"
+        },
+        {
+          "name": "Supabase Postgres",
+          "category": "backend"
+        },
+        {
+          "name": "Row-level security",
+          "category": "backend"
+        },
+        {
+          "name": "NextAuth",
+          "category": "backend"
+        },
+        {
+          "name": "zod",
+          "category": "backend"
+        },
+        {
+          "name": "Cloudflare R2",
+          "category": "backend"
+        },
+        {
+          "name": "SFTP ingestion",
+          "category": "backend"
+        },
+        {
+          "name": "systemd timers",
+          "category": "devops"
+        },
+        {
+          "name": "Vercel",
+          "category": "devops"
+        },
+        {
+          "name": "Sentry",
+          "category": "devops"
+        },
+        {
+          "name": "PostHog",
+          "category": "devops"
+        },
+        {
+          "name": "Jest",
+          "category": "devops"
+        },
+        {
+          "name": "Playwright",
+          "category": "devops"
+        }
+      ],
+      "buildNotes": {
+        "architecture": [
+          "63 API routes behind one route guard; row-level security on every table with no policies, so direct access fails closed",
+          "87 schema migrations, applied to production before the code that depends on them"
+        ],
+        "performance": [
+          "Found that PostgREST's 1,000-row default cap hid most employees from the deactivation check at real volume, and fixed it with paginated reads"
+        ],
+        "deployment": [
+          "App on Vercel; a systemd timer pulls the payroll CSV over SFTP at 08:00, converts it from Windows-1255, and posts it to an idempotent sync endpoint that records every run"
+        ],
+        "tradeoffs": [
+          "One service-role client with authorization in the API layer, instead of policies spread across the database",
+          "Local pre-commit checks and Claude Code hooks for migration drift instead of a CI service"
+        ]
+      },
+      "links": {},
+      "metrics": {
+        "impact": "In daily use by ~2,700 employees in 62 stores"
+      },
+      "featured": false
+    },
+    {
+      "name": "Toyota S.O.S",
+      "tagline": "Driver dispatch for a Toyota dealership",
+      "description": "A real-time dispatch system that replaced Excel at a Toyota dealership. Managers plan rides, rescues and tests on a live Kanban board and calendar. Drivers run their day from a Hebrew PWA that keeps working without signal: checklists, photos and customer signatures sync when the connection returns. Built and run solo.",
+      "platforms": [
+        "Web"
+      ],
+      "features": [
+        {
+          "icon": "refresh-cw",
+          "title": "Real-Time Sync",
+          "description": "Instant status updates across all users - drivers, desk staff, and managers see changes immediately",
+          "image": "/images/toyota-sos/feature-3.webp"
+        },
+        {
+          "icon": "bar-chart-2",
+          "title": "KPI Charts",
+          "description": "Per-driver completion and duration charts, status breakdowns and weekly trends for managers",
+          "image": "/images/toyota-sos/feature-2.webp"
+        },
+        {
+          "icon": "layout",
+          "title": "Admin Dashboard",
+          "description": "Tasks, drivers, vehicles, an audit log and role-based access for admins, managers, drivers and viewers",
+          "image": "/images/toyota-sos/feature-1.webp"
+        },
+        {
+          "icon": "bell",
+          "title": "Kanban & Calendar",
+          "description": "Visual task board with drag-and-drop plus a calendar view, with late-task checks and push notifications",
+          "image": "/images/toyota-sos/feature-4.webp"
+        }
+      ],
+      "techStack": [
+        {
+          "name": "Next.js 16",
+          "category": "frontend"
+        },
+        {
+          "name": "React 19",
+          "category": "frontend"
+        },
+        {
+          "name": "TypeScript",
+          "category": "frontend"
+        },
+        {
+          "name": "Supabase Postgres",
+          "category": "backend"
+        },
+        {
+          "name": "Row-level security",
+          "category": "backend"
+        },
+        {
+          "name": "Supabase Realtime",
+          "category": "backend"
+        },
+        {
+          "name": "PWA + Service Worker",
+          "category": "frontend"
+        },
+        {
+          "name": "IndexedDB offline queue",
+          "category": "frontend"
+        },
+        {
+          "name": "Web Push",
+          "category": "backend"
+        },
+        {
+          "name": "Vercel Cron",
+          "category": "devops"
+        },
+        {
+          "name": "Jest",
+          "category": "devops"
+        },
+        {
+          "name": "Mixpanel",
+          "category": "devops"
+        }
+      ],
+      "buildNotes": {
+        "architecture": [
+          "14 tables with role-based row-level security; driver screens read and write only through SECURITY DEFINER functions that check access themselves",
+          "A database trigger writes the task audit log; users are deactivated, never deleted, enforced by ON DELETE RESTRICT"
+        ],
+        "performance": [
+          "Offline queue in IndexedDB with Background Sync, exponential backoff with jitter, and server-wins conflict handling",
+          "Service-worker caches are keyed by version and git SHA, so each deploy reaches drivers without a manual refresh"
+        ],
+        "deployment": [
+          "Vercel with a daily cron that flags late rides and alerts managers by Web Push; a backup and dry run before every schema push"
+        ],
+        "tradeoffs": [
+          "A PWA instead of store apps, so fixes reach drivers the same day",
+          "Found and closed a row-level security gap, moved driver login server-side, and added an anonymous-key integration test so it cannot come back"
+        ]
+      },
+      "links": {
+        "demo": "https://toyota-sos-demo.vercel.app"
+      },
+      "metrics": {
+        "impact": "Replaced Excel dispatch; in daily use since 2025"
+      },
+      "featured": false,
+      "icon": "/images/toyota-sos/icon.webp",
+      "screenshots": [
+        {
+          "src": "/images/toyota-sos/mobile/m1-card-pending.webp",
+          "title": "Driver's task"
+        },
+        {
+          "src": "/images/toyota-sos/mobile/m2-checklist.webp",
+          "title": "Checklist"
+        },
+        {
+          "src": "/images/toyota-sos/mobile/m5b-photos-uploaded.webp",
+          "title": "Photo capture"
+        },
+        {
+          "src": "/images/toyota-sos/mobile/m7-sign-empty.webp",
+          "title": "Customer signature"
+        },
+        {
+          "src": "/images/toyota-sos/mobile/m10-card-done.webp",
+          "title": "Done"
+        }
+      ],
+      "store": [
+        {
+          "label": "In production",
+          "value": "2025",
+          "sub": "Since November"
+        },
+        {
+          "label": "Tests",
+          "value": "446",
+          "sub": "Incl. RLS integration"
+        },
+        {
+          "label": "API routes",
+          "value": "34",
+          "sub": "Next.js"
+        },
+        {
+          "label": "Commits",
+          "value": "571",
+          "sub": "Solo"
+        }
+      ]
+    },
     {
       "name": "Poker AI: HomeStack",
       "tagline": "Your poker night, finally organized",
@@ -276,6 +597,176 @@
       ]
     },
     {
+      "name": "Inside Joke: AI Group Videos",
+      "tagline": "Your group chat, now a movie.",
+      "description": "Paste a moment from the group chat, pick a genre, and get a 15-second AI comedy starring your actual friends. Claude writes the script, a video model shoots the scene from each friend's own selfie, and a background worker adds subtitles and delivers it. Solo-built and released on the App Store in November 2026.",
+      "platforms": [
+        "iOS"
+      ],
+      "icon": "/images/inside-joke/icon.webp",
+      "screenshots": [
+        {
+          "src": "/images/inside-joke/01-hero.webp",
+          "title": "Chat to movie"
+        },
+        {
+          "src": "/images/inside-joke/03-paste.webp",
+          "title": "Paste the moment"
+        },
+        {
+          "src": "/images/inside-joke/04-genres.webp",
+          "title": "Pick a genre"
+        },
+        {
+          "src": "/images/inside-joke/05-opt-in.webp",
+          "title": "Selfie opt-in"
+        },
+        {
+          "src": "/images/inside-joke/06-script.webp",
+          "title": "Edit the script"
+        },
+        {
+          "src": "/images/inside-joke/07-share.webp",
+          "title": "Share it back"
+        }
+      ],
+      "store": [
+        {
+          "label": "Released",
+          "value": "2026",
+          "sub": "November"
+        },
+        {
+          "label": "Length",
+          "value": "15s",
+          "sub": "Per video"
+        },
+        {
+          "label": "Version",
+          "value": "1.0.1",
+          "sub": "App Store"
+        },
+        {
+          "label": "Category",
+          "value": "Entertainment",
+          "sub": "App Store"
+        }
+      ],
+      "features": [
+        {
+          "icon": "brain",
+          "title": "Chat to script",
+          "description": "Claude turns a pasted chat moment into a short scene in the chosen genre. Friends read and tweak the lines before the camera rolls."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Starring your friends",
+          "description": "A video model shoots one 15-second take from the cast's selfies, then ffmpeg burns in subtitles in the chat's language."
+        },
+        {
+          "icon": "layout",
+          "title": "Consent by design",
+          "description": "Each friend adds only their own selfie from an invite link, can remove their face at any time, and the chat text is deleted once the script is approved."
+        },
+        {
+          "icon": "zap",
+          "title": "Pay per video",
+          "description": "The first video is free with a watermark. Each video after that is one in-app purchase through RevenueCat, with no subscription."
+        }
+      ],
+      "techStack": [
+        {
+          "name": "Expo",
+          "category": "mobile"
+        },
+        {
+          "name": "React Native",
+          "category": "mobile"
+        },
+        {
+          "name": "TypeScript",
+          "category": "mobile"
+        },
+        {
+          "name": "Expo Router",
+          "category": "mobile"
+        },
+        {
+          "name": "Hono API",
+          "category": "backend"
+        },
+        {
+          "name": "Postgres job queue",
+          "category": "backend"
+        },
+        {
+          "name": "Drizzle ORM",
+          "category": "backend"
+        },
+        {
+          "name": "Claude API",
+          "category": "backend"
+        },
+        {
+          "name": "fal video model",
+          "category": "backend"
+        },
+        {
+          "name": "ffmpeg",
+          "category": "backend"
+        },
+        {
+          "name": "Cloudflare R2",
+          "category": "backend"
+        },
+        {
+          "name": "Clerk",
+          "category": "backend"
+        },
+        {
+          "name": "RevenueCat",
+          "category": "mobile"
+        },
+        {
+          "name": "Sentry",
+          "category": "devops"
+        },
+        {
+          "name": "PostHog",
+          "category": "devops"
+        },
+        {
+          "name": "Turborepo",
+          "category": "devops"
+        },
+        {
+          "name": "Railway",
+          "category": "devops"
+        }
+      ],
+      "buildNotes": {
+        "architecture": [
+          "pnpm + Turborepo monorepo: Expo app, Hono API, background worker and shared Drizzle + zod packages",
+          "The API only creates videos and queues jobs; a separate worker claims them from Postgres with FOR UPDATE SKIP LOCKED"
+        ],
+        "performance": [
+          "Several worker replicas poll the same queue safely; failed jobs retry up to 3 times with exponential backoff, and an attempt counter fences out a stalled run",
+          "Generation runs as three steps — script, video, finish — each a separate job"
+        ],
+        "deployment": [
+          "API and worker on Railway, media in Cloudflare R2, builds and OTA updates through EAS, errors in Sentry"
+        ],
+        "tradeoffs": [
+          "Postgres as the queue instead of a separate broker: one less service to run at this scale",
+          "Faces come only from each person's own selfie with a consent record, never from an upload of someone else"
+        ]
+      },
+      "links": {
+        "appStore": "https://apps.apple.com/us/app/inside-joke-ai-group-videos/id6823909277"
+      },
+      "featured": false
+    },
+    {
       "name": "Mibo: Chores Tracker",
       "tagline": "Chores get done. No nagging.",
       "description": "A kids chores and allowance app where the child is the primary user. Parents set chores and rewards; each child ticks off their own list on their own device — offline if needed — earns coins instantly and raises a pet that cheers them on. Released on the App Store for iPhone and iPad in November 2026.",
@@ -427,117 +918,6 @@
         "appStore": "https://apps.apple.com/us/app/mibo-chores-tracker/id6812645404"
       },
       "featured": false
-    },
-    {
-      "name": "Drivers Task Manager",
-      "tagline": "Real-time task coordination for Toyota dealership operations",
-      "description": "Full-stack Progressive Web App that replaced manual Excel workflows with a real-time task system for a Toyota dealership. Drivers, desk staff and managers coordinate vehicle logistics with instant status updates, push notifications, and signature and photo capture — in a Hebrew right-to-left interface that keeps working offline.",
-      "platforms": [
-        "Web"
-      ],
-      "features": [
-        {
-          "icon": "refresh-cw",
-          "title": "Real-Time Sync",
-          "description": "Instant status updates across all users - drivers, desk staff, and managers see changes immediately",
-          "image": "/images/toyota-sos/feature-3.webp"
-        },
-        {
-          "icon": "bar-chart-2",
-          "title": "KPI Charts",
-          "description": "Per-driver completion and duration charts, status breakdowns and weekly trends for managers",
-          "image": "/images/toyota-sos/feature-2.webp"
-        },
-        {
-          "icon": "layout",
-          "title": "Admin Dashboard",
-          "description": "Tasks, drivers, vehicles, an audit log and role-based access for admins, managers, drivers and viewers",
-          "image": "/images/toyota-sos/feature-1.webp"
-        },
-        {
-          "icon": "bell",
-          "title": "Kanban & Calendar",
-          "description": "Visual task board with drag-and-drop plus a calendar view, with late-task checks and push notifications",
-          "image": "/images/toyota-sos/feature-4.webp"
-        }
-      ],
-      "techStack": [
-        {
-          "name": "Next.js 16",
-          "category": "frontend"
-        },
-        {
-          "name": "React 19",
-          "category": "frontend"
-        },
-        {
-          "name": "TypeScript",
-          "category": "frontend"
-        },
-        {
-          "name": "Supabase (Postgres, RLS, Realtime)",
-          "category": "backend"
-        },
-        {
-          "name": "Tailwind CSS",
-          "category": "frontend"
-        },
-        {
-          "name": "PWA + Service Worker",
-          "category": "frontend"
-        },
-        {
-          "name": "IndexedDB offline queue",
-          "category": "frontend"
-        },
-        {
-          "name": "Web Push",
-          "category": "backend"
-        },
-        {
-          "name": "Vercel",
-          "category": "devops"
-        }
-      ],
-      "buildNotes": {
-        "architecture": [
-          "Designed as a Progressive Web App for cross-platform compatibility without app store deployment",
-          "Real-time data synchronization using Supabase Realtime subscriptions",
-          "Role-based access control for drivers, desk staff, and managers",
-          "Offline-first for field use: IndexedDB queues and a service worker with background sync"
-        ],
-        "performance": [
-          "Optimistic UI updates for instant feedback on task status changes",
-          "Efficient real-time subscriptions to minimize bandwidth usage",
-          "Lazy loading of dashboard analytics to prioritize core task management"
-        ],
-        "deployment": [
-          "Deployed on Vercel with automatic preview deployments for testing",
-          "Environment-based configuration for staging and production",
-          "Automated database migrations with Supabase CLI"
-        ],
-        "tradeoffs": [
-          "Chose PWA over native app to enable rapid deployment without app store review process",
-          "Used Supabase for faster development over custom backend infrastructure",
-          "Prioritized real-time sync over offline editing to match dealership workflow needs"
-        ],
-        "challenges": [
-          "Designing intuitive mobile UI for quick task updates while driving",
-          "Managing real-time state across multiple concurrent users",
-          "Balancing push notification frequency to be helpful without being intrusive"
-        ],
-        "learnings": [
-          "PWAs can effectively replace native apps for business tools",
-          "Real-time features dramatically improve team coordination",
-          "Close collaboration with end users is essential for workflow tools"
-        ]
-      },
-      "links": {},
-      "metrics": {
-        "impact": "Eliminated manual Excel tracking",
-        "users": "Active daily use by dealership staff"
-      },
-      "featured": false
     }
   ],
   "aiTools": {
@@ -600,7 +980,7 @@
     ],
     "results": [
       {
-        "metric": "2",
+        "metric": "3",
         "label": "Apps shipped solo"
       },
       {
@@ -674,7 +1054,7 @@
     ]
   },
   "meta": {
-    "lastUpdated": "2026-11-12",
+    "lastUpdated": "2026-12-20",
     "version": "2.0.0"
   }
 }

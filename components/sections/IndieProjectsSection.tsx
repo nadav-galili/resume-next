@@ -289,8 +289,8 @@ export default function IndieProjectsSection() {
             Shipped Products
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Designed, built and shipped end to end — from first commit to the
-            App Store and Google Play
+            Designed, built and run end to end — production systems for real
+            businesses, and apps on the App Store and Google Play
           </p>
         </motion.div>
 
@@ -410,18 +410,32 @@ export default function IndieProjectsSection() {
                     </p>
                   </div>
 
-                  {selectedProject.links.website && (
-                    <div className="flex justify-center">
-                      <Button asChild variant="default" size="lg">
-                        <a
-                          href={selectedProject.links.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2">
-                          <ExternalLink className="h-4 w-4" />
-                          Visit Website
-                        </a>
-                      </Button>
+                  {(selectedProject.links.website || selectedProject.links.demo) && (
+                    <div className="flex flex-wrap justify-center gap-3">
+                      {selectedProject.links.website && (
+                        <Button asChild variant="default" size="lg">
+                          <a
+                            href={selectedProject.links.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2">
+                            <ExternalLink className="h-4 w-4" />
+                            Visit Website
+                          </a>
+                        </Button>
+                      )}
+                      {selectedProject.links.demo && (
+                        <Button asChild variant="outline" size="lg">
+                          <a
+                            href={selectedProject.links.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2">
+                            <ExternalLink className="h-4 w-4" />
+                            Live Demo
+                          </a>
+                        </Button>
+                      )}
                     </div>
                   )}
 
@@ -432,6 +446,21 @@ export default function IndieProjectsSection() {
                     </div>
                   )}
                 </div>
+
+                {selectedProject.store && (
+                  <div className="mx-auto mt-10 max-w-5xl">
+                    <InfoRibbon items={selectedProject.store} />
+                  </div>
+                )}
+
+                {selectedProject.screenshots && (
+                  <div className="mx-auto mt-10 max-w-5xl">
+                    <ScreenshotGallery
+                      shots={selectedProject.screenshots}
+                      appName={selectedProject.name}
+                    />
+                  </div>
+                )}
 
                 <div className="mt-16">
                   {hasFeatureImages(selectedProject) ? (
