@@ -4,6 +4,20 @@ All notable changes to the Resume Web App will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-21 - Production Systems, Inside Joke & Backend Resume PDF
+
+### Added
+- **RetailSkillz project** - Training platform in production for a supermarket chain (~2,700 employees, 62 stores), with stats ribbon, 6 screenshots, features and build notes
+- **Inside Joke: AI Group Videos project** - iOS app live since November 2026, with App Store link, screenshots, features and build notes on its API + Postgres job-queue worker
+- **AI-driven app release platform** - New Mobile-Brain achievement card
+- **`resume-pdf/`** - Backend-first A4 resume (HTML source + printed PDF) tailored for a Core Team Engineer application
+
+### Changed
+- **Toyota S.O.S** - Replaces "Drivers Task Manager" with verified facts, 5 demo-data screenshots, stats ribbon and a Live Demo link
+- **IndieProjectsSection** - Web projects can now show a stats ribbon, a screenshot gallery and a Live Demo button; section subtitle covers production systems and store apps
+- **Project order** - RetailSkillz and Toyota S.O.S lead the projects tabs
+- **App count** - Bio, hero stats and AI results now say 3 App Store apps
+
 ## 2026-01-18 - Mixpanel Analytics Hooks & Enhanced Tracking
 
 ### Added
